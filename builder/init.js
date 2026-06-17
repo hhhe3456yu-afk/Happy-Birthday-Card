@@ -43,15 +43,22 @@ const setRemoteData = async () => {
     const pic = res.data;
     let markup = "";
     if (msgPath) {
-      const article = msgPath.split("/").pop();
-      res = await axios.get(
-        `https://api.telegra.ph/getPage/${article}?return_content=true`
-      );
-      const { content } = res.data.result;
-      markup = content.reduce(
-        (string, node) => string + generateMarkupRemote(node),
-        ""
-      );
+      if (msgPath.startsWith("http")) {
+        const article = msgPath.split("/").pop();
+        res = await axios.get(
+          `https://api.telegra.ph/getPage/${article}?return_content=true`
+        );
+        const { content } = res.data.result;
+        markup = content.reduce(
+          (string, node) => string + generateMarkupRemote(node),
+          ""
+        );
+      } else {
+        const text = fs.readFileSync(path.join(__dirname, "../local/", msgPath), {
+          encoding: "utf-8",
+        });
+        markup = generateMarkupLocal(text);
+      }
     }
     await setPic(pic);
     genIndex(markup);
