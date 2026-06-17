@@ -6,15 +6,16 @@ const genIndex = function (markup) {
     encoding: "utf-8",
   });
 
-  let readTime = "",
-    readVar = "";
+  const name = process.env.NICKNAME || process.env.NAME || "Friend";
 
-  if (markup.length) {
-    readTime = (markup.split(" ").length / 200) * 60;
-    readVar = `<style>:root{
+  if (!markup.length) {
+    markup = `<p>Hey ${name}!</p><p>Today is your special day, and we want you to feel truly celebrated.</p><p>Wishing you a birthday as wonderful and bright as you are. May this year be filled with joy, laughter, and every happiness you deserve.</p><p>Here is to an amazing year ahead!</p>`;
+  }
+
+  const readTime = (markup.split(" ").length / 200) * 60;
+  const readVar = `<style>:root{
       --readTime: ${Math.round(readTime) + 15}s;
     }</style>`;
-  }
 
   html = html
     .replace("{{^READ_TIME}}", readVar)
